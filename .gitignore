@@ -13,3 +13,6 @@ qa/shots/
 # 报告生成过程中的临时/锁文件
 report/build/
 report/~$*
+
+# 提交用打包文件（本地生成，不提交）
+*.zip
