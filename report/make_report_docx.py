@@ -36,10 +36,11 @@ ASSETS = ROOT / "assets"
 SONG = "宋体"
 HEI = "黑体"
 MONO = "Consolas"
-BODY_PT = 12          # 小四
-CAPTION_PT = 10.5     # 五号
-CODE_PT = 10
-IMG_WIDTH_CM = 14.2   # 版心宽 17cm，留出边距
+BODY_PT = 10.5        # 五号
+CAPTION_PT = 9        # 小五
+CODE_PT = 8.5
+BODY_LINE = 1.25      # 正文行距
+IMG_WIDTH_CM = 11.0   # 未在 IMAGE_WIDTHS 中登记时的默认宽度
 
 
 # ---------------------------------------------------------------------------
@@ -68,7 +69,7 @@ def set_run_font(run, name=SONG, size=BODY_PT, bold=False, italic=False,
     lang.set(qn("w:eastAsia"), "zh-CN")
 
 
-def set_para_format(paragraph, *, first_indent_chars=0, line=1.5,
+def set_para_format(paragraph, *, first_indent_chars=0, line=BODY_LINE,
                     before=0, after=0, align=None, keep_with_next=False,
                     left_indent_chars=0, hanging_chars=0):
     pf = paragraph.paragraph_format
@@ -251,10 +252,10 @@ def build_document() -> Document:
     sec = doc.sections[0]
     sec.page_width = Cm(21.0)
     sec.page_height = Cm(29.7)
-    sec.top_margin = Cm(2.5)
-    sec.bottom_margin = Cm(2.5)
-    sec.left_margin = Cm(2.0)
-    sec.right_margin = Cm(2.0)
+    sec.top_margin = Cm(2.2)
+    sec.bottom_margin = Cm(2.2)
+    sec.left_margin = Cm(1.9)
+    sec.right_margin = Cm(1.9)
     sec.header_distance = Cm(1.4)
     sec.footer_distance = Cm(1.4)
     sec.different_first_page_header_footer = True
@@ -331,7 +332,8 @@ def add_inline(paragraph, text, size=BODY_PT, base_bold=False, base_italic=False
 
 def add_body_paragraph(doc, text):
     p = doc.add_paragraph()
-    set_para_format(p, first_indent_chars=2, line=1.5, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+    set_para_format(p, first_indent_chars=2, line=BODY_LINE,
+                    align=WD_ALIGN_PARAGRAPH.JUSTIFY)
     add_inline(p, text)
     return p
 
@@ -355,18 +357,18 @@ def add_heading(doc, text, level):
     """level=1 → 章（一、二、…），level=2 → 节（1.1），level=3 → 小节。"""
     p = doc.add_paragraph()
     if level == 1:
-        set_para_format(p, line=1.5, before=12, after=6,
+        set_para_format(p, line=1.25, before=8, after=4,
                         align=WD_ALIGN_PARAGRAPH.CENTER, keep_with_next=True)
         r = p.add_run(text)
         set_run_font(r, HEI, 16, bold=True)
     elif level == 2:
-        set_para_format(p, line=1.5, before=10, after=4, keep_with_next=True)
+        set_para_format(p, line=1.25, before=6, after=2, keep_with_next=True)
         r = p.add_run(text)
-        set_run_font(r, HEI, 14, bold=True)
+        set_run_font(r, HEI, 13, bold=True)
     else:
-        set_para_format(p, line=1.5, before=6, after=3, keep_with_next=True)
+        set_para_format(p, line=1.25, before=4, after=2, keep_with_next=True)
         r = p.add_run(text)
-        set_run_font(r, HEI, 12, bold=True)
+        set_run_font(r, HEI, 11.5, bold=True)
     return p
 
 
@@ -385,7 +387,7 @@ def add_code_block(doc, code_lines, lang=""):
 
 def add_list_item(doc, text, ordered):
     p = doc.add_paragraph()
-    set_para_format(p, line=1.5, before=0, after=0,
+    set_para_format(p, line=BODY_LINE, before=0, after=0,
                     align=WD_ALIGN_PARAGRAPH.JUSTIFY,
                     left_indent_chars=2, hanging_chars=1)
     prefix = ""
@@ -393,6 +395,20 @@ def add_list_item(doc, text, ordered):
         prefix = "· "
     add_inline(p, prefix + text)
     return p
+
+
+#: 报告图宽度（cm），按 QA/用户要求逐图指定
+IMAGE_WIDTHS = {
+    "fig_sites.png": 11.0,
+    "fig_elbow.png": 10.0,
+    "fig_convergence.png": 10.0,
+    "fig_init_compare.png": 10.0,
+    "fig_metrics.png": 11.0,
+    "fig_site_overview.png": 9.0,
+    "fig_site_clusters.png": 12.0,
+    "fig_site_compare.png": 8.0,
+    "fig_concept_map.png": 9.0,
+}
 
 
 def _png_size(path):
@@ -416,7 +432,7 @@ def add_image(doc, alt, src):
     if path.exists():
         try:
             run = p.add_run()
-            width = Cm(IMG_WIDTH_CM)
+            width = Cm(IMAGE_WIDTHS.get(path.name, IMG_WIDTH_CM))
             size = _png_size(path)
             if size:
                 px_w, px_h = size
@@ -587,8 +603,12 @@ def build(md_path: Path, out_path: Path) -> dict:
                 i += 1
             continue
         # 标题
+        if line.startswith("#### "):
+            add_heading(doc, line[5:].strip(), 3)
+            i += 1
+            continue
         if line.startswith("### "):
-            add_heading(doc, line[4:].strip(), 3)
+            add_heading(doc, line[4:].strip(), 2)
             i += 1
             continue
         if line.startswith("## "):
@@ -741,8 +761,10 @@ def estimate_pages(doc) -> float:
     """粗估页数：按正文 40 个汉字/行、行高 18pt、正文区高 24.7cm 计算，
     图片按 15.2cm 宽和实际宽高比折算高度。仅用于早期自查，不替代 Word 分页。"""
     import math
-    line_cm = 18 / 72 * 2.54  # 1.5 倍行距下 12pt 行高约 0.635cm
-    page_cm = 29.7 - 2.5 - 2.5
+    line_cm = BODY_PT * BODY_LINE / 72 * 2.54   # 10.5pt × 1.25 行距
+    page_cm = 29.7 - 2.2 - 2.2
+    content_cm = 21.0 - 1.9 - 1.9
+    chars_per_line = content_cm / (BODY_PT / 72 * 2.54)
     usable_cm = 0.0
     for para in doc.paragraphs:
         t = para.text
@@ -752,7 +774,7 @@ def estimate_pages(doc) -> float:
             continue
         units = sum(1.0 if ord(c) > 0x2E80 else 0.5 for c in t)
         # 按比例估算行数（不逐段向上取整，避免高估整页数）
-        usable_cm += max(1.0, units / 40.0) * line_cm
+        usable_cm += max(1.0, units / chars_per_line) * line_cm
     for shape in doc.inline_shapes:
         w_cm = shape.width / 360000
         h_cm = shape.height / 360000

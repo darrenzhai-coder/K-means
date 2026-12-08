@@ -88,28 +88,8 @@ def pct(cell: str) -> float:
     return num(cell)
 
 
-def check_table3(t: dict) -> None:
-    rows = t.get(3)
-    ds = RESULTS["datasetStats"]
-    kv = {clean(r[0]): r[1] for r in rows[1:]}
-    ws = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", kv["单量范围/均值"])]
-    coords = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", kv["需求点平均坐标"])]
-    checks = {
-        "N": clean(kv["需求点数N"]) == str(ds["n"]),
-        "总订单量": num(kv["总订单量"]) == ds["totalWeight"],
-        "单量范围/均值": ws[0] == ds["minWeight"] and ws[1] == ds["maxWeight"]
-                       and nearly(ws[2], ds["meanWeight"], 0.005),
-        "平均坐标": nearly(coords[0], ds["meanX"], 0.5)
-                    and nearly(coords[1], ds["meanY"], 0.5),
-        "重复坐标数": num(kv["重复坐标数"]) == ds["duplicateCoords"],
-        "热点数": num(kv["热点数"]) == len(ds["hotspots"]),
-    }
-    record("C2. 表3 数据集统计与 results.json 一致", all(checks.values()),
-           f"失败项={[k for k, v in checks.items() if not v]}")
-
-
 def check_table4(t: dict) -> None:
-    rows = t.get(4)[1:]
+    rows = t.get(2)[1:]
     st = RESULTS["kmeansK5"]["stations"]
     bad = []
     if len(rows) != len(st):
@@ -123,11 +103,11 @@ def check_table4(t: dict) -> None:
                 or not nearly(vals["meanDist"], exp["meanDist"], 0.1)
                 or not nearly(vals["share"], exp["share"] * 100, 0.1)):
             bad.append(f"S{exp['id']}: {vals} vs {exp}")
-    record("C3. 表4 站点明细与 results.json 一致", not bad, f"不一致={bad}")
+    record("C3. 表2 站点明细与 results.json 一致", not bad, f"不一致={bad}")
 
 
 def check_table5(t: dict) -> None:
-    rows = t.get(5)[1:]
+    rows = t.get(3)[1:]
     exp = {"随机初始化": RESULTS["convergence"]["randomSummary"],
            "k-means++": RESULTS["convergence"]["kmeans++Summary"]}
     bad = []
@@ -137,15 +117,14 @@ def check_table5(t: dict) -> None:
         lo, hi = [int(x) for x in clean(row[2]).split("~")]
         ok = (nearly(num(row[1]), s["meanIters"], 0.05) and lo == s["minIters"]
               and hi == s["maxIters"]
-              and nearly(num(row[3]), s["meanFinalSse"] / 1e9, 0.001)
-              and nearly(num(row[4]), s["bestFinalSse"] / 1e9, 0.001))
+              and nearly(num(row[3]), s["meanFinalSse"] / 1e9, 0.001))
         if not ok:
             bad.append(name)
-    record("C4. 表5 收敛性摘要与 results.json 一致", not bad, f"不一致={bad}")
+    record("C4. 表3 收敛性摘要与 results.json 一致（压缩版保留 4 列）", not bad, f"不一致={bad}")
 
 
 def check_table6(t: dict) -> None:
-    rows = t.get(6)[1:]
+    rows = t.get(4)[1:]
     exp = {r["k"]: r for r in RESULTS["elbow"]["rows"]}
     bad = []
     for row in rows:
@@ -159,11 +138,11 @@ def check_table6(t: dict) -> None:
               and int(num(row[6])) == e["iters"])
         if not ok:
             bad.append(k)
-    record("C5. 表6 肘部法 8 行与 results.json 一致", not bad, f"不一致的 k={bad}")
+    record("C5. 表4 肘部法 8 行与 results.json 一致", not bad, f"不一致的 k={bad}")
 
 
 def check_table7(t: dict) -> None:
-    rows = t.get(7)[1:]
+    rows = t.get(5)[1:]
     exp = {"随机初始化": RESULTS["initCompare"]["random"],
            "k-means++": RESULTS["initCompare"]["kmeans++"]}
     bad = []
@@ -174,17 +153,16 @@ def check_table7(t: dict) -> None:
               and nearly(num(row[2]), e["mean"] / 1e9, 0.001)
               and nearly(num(row[3]), e["worst"] / 1e9, 0.001)
               and nearly(num(row[4]), e["std"] / 1e9, 0.001)
-              and nearly(num(row[5]), e["median"] / 1e9, 0.001)
-              and clean(row[6]) == f"{e['hitCount']}/30"
-              and nearly(num(row[7]), e["meanIters"], 0.05))
+              and clean(row[5]) == f"{e['hitCount']}/30"
+              and nearly(num(row[6]), e["meanIters"], 0.05))
         if not ok:
             bad.append(name)
-    record("C6. 表7 初始化对比与 results.json 一致（含 ±0.5% 命中 24/28）",
+    record("C6. 表5 初始化对比与 results.json 一致（压缩版含 ±0.5% 命中 24/28）",
            not bad, f"不一致={bad}")
 
 
 def check_table8(t: dict) -> None:
-    rows = t.get(8)[1:]
+    rows = t.get(6)[1:]
     exp = {"工作日午高峰": RESULTS["scenarioCompare"]["workday"],
            "周末晚高峰": RESULTS["scenarioCompare"]["weekend"]}
     bad = []
@@ -201,31 +179,7 @@ def check_table8(t: dict) -> None:
               and int(num(row[7])) == m["iters"])
         if not ok:
             bad.append(name)
-    record("C7. 表8 场景迁移与 results.json 一致", not bad, f"不一致={bad}")
-
-
-def check_table9(t: dict) -> None:
-    """表 9 是刻意的两列对照：网站单次运行 vs Python 8 次重启最优。
-    允许报告按显示精度四舍五入（SSE 4 位、距离整数/1 位、负载比 3 位）。"""
-    d = RESULTS["kmeansK5"]["defaultSingleRun"]["metrics"]
-    c = RESULTS["kmeansK5"]["metrics"]
-    rows = t.get(9)[1:]
-    kv = {clean(r[0]): (r[1], r[2]) for r in rows}
-    bad = []
-
-    def pair(key, site, canon, tol_site, tol_canon):
-        s, cc = kv[key]
-        if not nearly(num(s), site, tol_site) or not nearly(num(cc), canon, tol_canon):
-            bad.append((key, s, cc, site, canon))
-
-    pair("加权SSE/1e9单量·m²", d["sse"] / 1e9, c["sse"] / 1e9, 5e-5, 5e-5)
-    pair("平均配送距离/m", d["meanDist"], c["meanDist"], 0.5, 0.05)
-    pair("最大配送距离/m", d["maxDist"], c["maxDist"], 0.5, 0.05)
-    pair("1.5km覆盖率", d["coverage"] * 100, c["coverage"] * 100, 0.05, 0.005)
-    pair("负载比", d["loadRatio"], c["loadRatio"], 0.005, 0.0005)
-    pair("迭代次数", d["iters"], c["iters"], 0.001, 0.001)
-    record("C8. 表9 单次运行 vs 8 次重启最优两列分别与 results.json 一致（允许显示精度）",
-           not bad, f"不一致={bad}")
+    record("C7. 表6 场景迁移与 results.json 一致", not bad, f"不一致={bad}")
 
 
 def check_inline_numbers(md: str) -> None:
@@ -280,6 +234,11 @@ def check_inline_numbers(md: str) -> None:
     has(f"{sc['delta']['meanDistPct']:.1f}%", "周末平均距离变化")
     has("99.69%", "周末覆盖率")
     has("1563.3", "周末最大距离")
+    has("543.8", "周末平均距离")
+    has("1.849", "周末 SSE")
+    has("12.8%", "k=5→6 边际收益/表6")
+    has("1.047", "k=6 SSE")
+    has("0.864", "k=8 SSE")
     failed = [(t, why) for t, cond, why in checks if not cond]
     record("C9. 第 5 章正文关键数字与 results.json 一致", not failed,
            f"缺失/不一致={failed[:8]}（共 {len(checks)} 项）")
@@ -291,17 +250,12 @@ def check_inline_numbers(md: str) -> None:
     record("C10. 无旧版数字/口径残留（1.1976 / 13.0% / 3/30 / 7/30 等）",
            not hits, f"残留={hits}")
 
-    # §6.3 对比面板文字数字：图 8 截图 3 位小数显示 1.428e9→1.244e9；
-    # results.json 精确值 4 位小数是 1.4279e9→1.2441e9（报告写成 1.4289/1.2449 属末位笔误）
-    seg = md[md.find("### 6.3"): md.find("## 七、")]
-    im = RESULTS["initCompare"]
-    exact = (round(im["random"]["mean"] / 1e9, 4), round(im["kmeans++"]["mean"] / 1e9, 4))
-    ui3 = (round(im["random"]["mean"] / 1e9, 3), round(im["kmeans++"]["mean"] / 1e9, 3))
-    wrong = "1.4289e9" in seg or "1.2449e9" in seg
-    record("C11. §6.3 对比面板引用数字与截图/结果一致（末位精度）",
-           not wrong,
-           f"JSON 精确 4 位={exact}，界面 3 位={ui3}；报告写 1.4289e9→1.2449e9={wrong}"
-           + ("（末位笔误，应为 1.4279e9→1.2441e9，P3）" if wrong else ""))
+    # 压缩版 §6：图 8 对比面板 + 图 7 单次运行口径数字（无 4 位小数精确值表述）
+    seg = md[md.find("## 六、项目运行截图"): md.find("## 七、")]
+    ok61 = all(tok in seg for tok in ("12.9%", "24/30", "28/30", "2.858e9", "1.849e9"))
+    ok62 = all(tok in seg for tok in ("1.2018", "1.2005", "0.11%", "1406", "683", "832", "1037", "887"))
+    record("C11. §6 截图口径数字（对比面板 12.9%/24/30/28/30、单次 1.2018e9 vs 最优 1.2005e9）",
+           ok61 and ok62, f"图8口径数字={ok61} 图7/表2口径数字={ok62}")
     # §6.2 网站单次运行站点负载（与 python 同 seed 单次运行一致）
     try:
         sys.path.insert(0, str(ROOT / "python"))
@@ -341,8 +295,8 @@ def check_figures_tables(md: str) -> None:
     record("C14. 图编号 1~9 连续且有正文引用",
            fig_nums == list(range(1, 10)) and ref_fig == list(range(1, 10)),
            f"图题={fig_nums} 正文引用={ref_fig}")
-    record("C15. 表编号 1~9 连续且有正文引用",
-           tab_nums == list(range(1, 10)) and ref_tab == list(range(1, 10)),
+    record("C15. 表编号 1~6 连续且有正文引用",
+           tab_nums == list(range(1, 7)) and ref_tab == list(range(1, 7)),
            f"表题={tab_nums} 正文引用={ref_tab}")
 
 
@@ -350,7 +304,7 @@ def check_structure(md: str) -> None:
     need = ["# 外卖配送站点选址实验报告", "摘要", "关键词",
             "## 一、实验背景与目的", "## 二、问题分析与数学建模", "## 三、算法原理",
             "## 四、系统设计与实现", "## 五、实验设计与结果分析", "## 六、项目运行截图",
-            "## 七、AI 辅助下的知识表达系统构建", "## 八、总结与心得",
+            "## 七、AI 辅助下的知识表达系统", "## 八、总结与心得",
             "## 参考文献", "## 附录"]
     missing = [x for x in need if x not in md]
     record("C1. 报告结构完整（封面/摘要/一~八/参考文献/附录）", not missing,
@@ -396,14 +350,14 @@ def check_docx() -> None:
         record("C21. docx 可打开并结构化检查", False, proc.stderr[-500:])
         return
     d = json.loads(proc.stdout)
-    record("C21. docx 可打开：段落/表格/内嵌图片数量", d["tables"] == 9
-           and d["inline_shapes"] == 9 and len(d["media"]) == 9 and d["paragraphs"] > 150,
+    record("C21. docx 可打开：段落/表格/内嵌图片数量", d["tables"] == 6
+           and d["inline_shapes"] == 9 and len(d["media"]) == 9 and d["paragraphs"] > 100,
            f"段落={d['paragraphs']} 表格={d['tables']} 图片={d['inline_shapes']}")
     page = d["page"]
     record("C22. docx 版式：A4、页边距 2.5/2.0cm、页眉、页脚页码域",
            page["w_cm"] == 21.0 and page["h_cm"] == 29.7
-           and page["mt_cm"] == 2.5 and page["mb_cm"] == 2.5
-           and page["ml_cm"] == 2.0 and page["mr_cm"] == 2.0
+           and page["mt_cm"] == 2.2 and page["mb_cm"] == 2.2
+           and page["ml_cm"] == 1.9 and page["mr_cm"] == 1.9
            and d["headers"] == ["人工智能导论 · 机器学习实验"]
            and "PAGE" in d["footer_fields"] and "NUMPAGES" in d["footer_fields"],
            f"page={page} header={d['headers']} footer_fields={d['footer_fields']}")
@@ -415,8 +369,8 @@ def check_docx() -> None:
            d["hyperlinks"] == ["https://github.com/darrenzhai-coder/K-means"]
            and not d["placeholders"],
            f"links={d['hyperlinks']} placeholders={d['placeholders']}")
-    record("C25. docx 图题/表题编号 1~9 连续",
-           d["fig_numbers"] == list(range(1, 10)) and d["tab_numbers"] == list(range(1, 10)),
+    record("C25. docx 图题 1~9 / 表题 1~6 连续",
+           d["fig_numbers"] == list(range(1, 10)) and d["tab_numbers"] == list(range(1, 7)),
            f"图={d['fig_numbers']} 表={d['tab_numbers']}")
     missing_num = [k for k, v in d["key_numbers"].items() if not v and k != "+0.5%"]
     record("C26. docx 含最终关键数字、无旧数字残留、无乱码",
@@ -430,10 +384,10 @@ def check_docx() -> None:
     ok_fmt = (hf.get("外卖配送站点选址实验报告", {}).get("size_pt") == 24.0
               and all(h.get("font") == "黑体" and h.get("size_pt") == 16.0
                       for k, h in hf.items() if k != "外卖配送站点选址实验报告")
-              and body and all(b.get("font") == "宋体" and b.get("size_pt") == 12.0
-                               and b.get("line_spacing") == 1.5
-                               and b.get("first_indent_pt") == 24.0 for b in body))
-    record("C28. docx 标题黑体分级/正文宋体小四/1.5 倍行距/首行缩进 2 字符", ok_fmt,
+              and body and all(b.get("font") == "宋体" and b.get("size_pt") == 10.5
+                               and b.get("line_spacing") == 1.25
+                               and b.get("first_indent_pt") == 21.0 for b in body))
+    record("C28. docx 标题黑体分级/正文宋体五号 10.5pt/行距 1.25/首行缩进 2 字符", ok_fmt,
            f"标题={[(h['text'], h['size_pt'], h['font']) for h in d['heading_formats']]} "
            f"正文={body[:1]}")
 
@@ -441,8 +395,8 @@ def check_docx() -> None:
     proc2 = subprocess.run([str(VENV_PY), str(ROOT / "report" / "make_report_docx.py"),
                             "--check"], capture_output=True, text=True, timeout=300)
     out = proc2.stdout + proc2.stderr
-    ok = (proc2.returncode == 0 and "表格 9" in out and "内嵌图片 9" in out
-          and "占位 0 处" in out and "编号连续" in out)
+    ok = (proc2.returncode == 0 and "表格 6" in out and "内嵌图片 9" in out
+          and "占位 0 处" in out and "编号连续" in out and "9.7 页" in out)
     record("C29. make_report_docx.py --check 自检通过", ok,
            " / ".join(line.strip() for line in out.splitlines()
                       if line.startswith("[check]"))[:400])
@@ -516,10 +470,17 @@ def check_repo() -> None:
     for pat in ("*.tmp", "*.bak", "*.log", "~$*", ".DS_Store", "_tmp*", "_repro*"):
         junk += [str(p.relative_to(ROOT)) for p in ROOT.rglob(pat)
                  if ".tools" not in str(p) and ".git" not in str(p)]
+    def _ignored(rel: str) -> bool:
+        try:
+            import subprocess as _sp
+            return _sp.run(["git", "check-ignore", "-q", rel], cwd=ROOT,
+                           capture_output=True).returncode == 0
+        except Exception:
+            return False
     big = [str(p.relative_to(ROOT)) for p in ROOT.rglob("*")
            if p.is_file() and ".tools" not in str(p) and ".git" not in str(p)
-           and p.stat().st_size > 3 * 1024 * 1024]
-    record("C38. 无临时文件/超大文件（>3MB）", not junk and not big,
+           and p.stat().st_size > 3 * 1024 * 1024 and not _ignored(str(p.relative_to(ROOT)))]
+    record("C38. 无临时文件/超大文件（>3MB，已忽略 .gitignore 中的提交 zip）", not junk and not big,
            f"临时={junk[:8]} 超大={big}")
 
     # .gitignore 覆盖
@@ -591,6 +552,25 @@ def check_repo() -> None:
 
 
 
+def check_dataset_inline(md: str) -> None:
+    """压缩后数据集统计从独立表格改为正文（§5.1），核对数字与 results.json。"""
+    ds = RESULTS["datasetStats"]
+    i = md.find("## 五、实验设计与结果分析"); j = md.find("### 5.2")
+    seg = md[i:j] if i >= 0 and j > i else md
+    toks = [str(ds["n"]), f'{ds["totalWeight"]:.0f}', f'{ds["minWeight"]:.0f}',
+            f'{ds["maxWeight"]:.0f}', f'{ds["meanWeight"]:.2f}']
+    miss = [x for x in toks if x not in seg]
+    record("C2. §5.1 数据集统计数字与 results.json 一致（N/总单量/单量范围/均值）",
+           not miss, f"缺失={miss}")
+    # 表 1 评价指标定义（压缩后仍保留）
+    t1 = parse_tables(md).get(1)
+    ok_table1 = (t1 is not None and len(t1) >= 5
+                 and all(k in "".join("".join(r) for r in t1)
+                         for k in ("SSE", "平均配送距离", "覆盖率", "负载比")))
+    record("C2b. 表1 评价指标定义包含 SSE/平均距离/覆盖率/负载比", ok_table1,
+           f"表1行数={len(t1) if t1 else 0}")
+
+
 def check_code_snippets(md: str) -> None:
     """报告中的“真实核心代码”必须与仓库当前实现一致（SPEC 要求贴真实实现）。"""
     stale = [tok for tok in ("random.Random(seed)", "rng.sample(") if tok in md]
@@ -613,15 +593,14 @@ def main() -> int:
     print("=" * 90)
     check_structure(md)
     check_figures_tables(md)
-    record("C0. Markdown 表格解析到 表1~表9", set(tables) >= set(range(1, 10)),
+    record("C0. Markdown 表格解析到 表1~表6", set(tables) >= set(range(1, 7)),
            f"解析到表号={sorted(tables)}")
-    check_table3(tables)
-    check_table4(tables)
-    check_table5(tables)
-    check_table6(tables)
-    check_table7(tables)
-    check_table8(tables)
-    check_table9(tables)
+    check_dataset_inline(md)
+    check_table4(tables)   # 表 2 站点明细
+    check_table5(tables)   # 表 3 收敛性摘要
+    check_table6(tables)   # 表 4 肘部法
+    check_table7(tables)   # 表 5 初始化对比
+    check_table8(tables)   # 表 6 场景迁移
     check_inline_numbers(md)
     check_docx()
     check_code_snippets(md)
