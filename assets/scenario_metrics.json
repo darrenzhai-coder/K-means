@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-12-08T20:12:18+08:00",
+  "dataSeed": 20261208,
+  "nPoints": 240,
+  "description": "workday 与 weekend 在各自建议 k 下的指标对比（Python 侧）",
+  "workday": {
+    "label": "工作日午高峰",
+    "recommendedK": 5,
+    "metrics": {
+      "sse": 1200457429.9603086,
+      "meanDist": 438.401746103569,
+      "maxDist": 1155.824171006724,
+      "coverage": 1.0,
+      "loadRatio": 1.4891640866873066,
+      "iters": 8,
+      "emptyRelocations": 0
+    },
+    "hotspots": [
+      "中央商务区",
+      "大学城",
+      "老城区",
+      "高新园区",
+      "交通枢纽"
+    ]
+  },
+  "weekend": {
+    "label": "周末晚高峰",
+    "recommendedK": 4,
+    "metrics": {
+      "sse": 1849197638.4664383,
+      "meanDist": 543.7931734702124,
+      "maxDist": 1563.3357110171282,
+      "coverage": 0.9969161184210527,
+      "loadRatio": 1.227796052631579,
+      "iters": 6,
+      "emptyRelocations": 0
+    },
+    "hotspots": [
+      "东湖居住区",
+      "西城居住区",
+      "南苑新区",
+      "北岸社区"
+    ]
+  },
+  "delta": {
+    "ssePct": 54.041084033073915,
+    "meanDistPct": 24.03991961787158,
+    "coveragePctPoint": -0.3083881578947345
+  }
+}

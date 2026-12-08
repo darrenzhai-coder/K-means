@@ -1,0 +1,7 @@
+# 核心算法 python/kmeans.py 零第三方依赖（仅标准库 math / dataclasses；random 仅用于类型标注）。
+# 以下仅 python/experiment.py 生成图表时需要：
+numpy>=1.24
+matplotlib>=3.8
+# python/experiment.py 还调用系统 graphviz 的 dot 命令生成 fig_concept_map.png
+# （Debian/Ubuntu: sudo apt install graphviz）
+# python/parity_check.py（JS/Python 对拍，可选）需要系统 Node.js 运行网站内联 JS。

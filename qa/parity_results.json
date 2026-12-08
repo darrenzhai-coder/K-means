@@ -1,0 +1,107 @@
+{
+  "passed": 20,
+  "total": 20,
+  "failed": [],
+  "results": [
+    {
+      "id": "B1.workday 数据集逐点一致",
+      "ok": true,
+      "detail": "N=240 权重不符=0 Σw=4845/4845 max|dx|=4.55e-13 max|dy|=2.27e-13 m"
+    },
+    {
+      "id": "B1.weekend 数据集逐点一致",
+      "ok": true,
+      "detail": "N=240 权重不符=0 Σw=4864/4864 max|dx|=0.00e+00 max|dy|=4.55e-13 m"
+    },
+    {
+      "id": "B1.random 数据集逐点一致",
+      "ok": true,
+      "detail": "N=240 权重不符=0 Σw=5157/5157 max|dx|=2.27e-13 max|dy|=1.14e-13 m"
+    },
+    {
+      "id": "B2.kmeans++ 同 seed(0..9) 单次运行一致",
+      "ok": true,
+      "detail": "10 组：迭代次数不符=0 分配不符=0 中心不符=0 maxSSE相对差=0.00e+00"
+    },
+    {
+      "id": "B2.random 同 seed(0..9) 单次运行一致",
+      "ok": true,
+      "detail": "10 组：迭代次数不符=0 分配不符=0 中心不符=0 maxSSE相对差=0.00e+00"
+    },
+    {
+      "id": "B3. 40 次 k-means++ 重启全局最优一致",
+      "ok": true,
+      "detail": "python best=1.200000509e+09（seed 未知） js best=1.200000509e+09 相对差=0.00e+00（阈值 1e-9）"
+    },
+    {
+      "id": "B3b. JS 全局最优解满足'分配=最近中心'",
+      "ok": true,
+      "detail": "centroids=5 assign=240"
+    },
+    {
+      "id": "B4. JS/Python metrics 一致[k5]",
+      "ok": true,
+      "detail": "sse: 1201797145 vs 1201797145; meanDist: 438.4976034 vs 438.4976034; maxDist: 1138.833951 vs 1138.833951; coverage: 1 vs 1; loadRatio: 1.450980392 vs 1.450980392"
+    },
+    {
+      "id": "B4. JS/Python metrics 一致[empty-cluster]",
+      "ok": true,
+      "detail": "sse: 2.177650057e+10 vs 2.177650057e+10; meanDist: 1872.250225 vs 1872.250225; maxDist: 4098.600091 vs 4098.600091; coverage: 0.3890608875 vs 0.3890608875; loadRatio: 2.700722394 vs 2.700722394"
+    },
+    {
+      "id": "B4. JS/Python metrics 一致[edge]",
+      "ok": true,
+      "detail": "sse: 280000000 vs 280000000; meanDist: 2246.115405 vs 2246.115405; maxDist: 3162.27766 vs 3162.27766; coverage: 0.01851851852 vs 0.01851851852; loadRatio: 1.962962963 vs 1.962962963"
+    },
+    {
+      "id": "B5.1 results.json datasetStats 可复现",
+      "ok": true,
+      "detail": "totalW=4845.0 meanW=20.1875 meanXY=(3081.6920,2121.0931)"
+    },
+    {
+      "id": "B5.2 results.json k=5 单次默认运行可复现",
+      "ok": true,
+      "detail": "SSE=1.201797e+09 iters=11（JSON iters=11）"
+    },
+    {
+      "id": "B5.3 results.json k=5 8 次重启最优可复现",
+      "ok": true,
+      "detail": "SSE=1.200457e+09 iters=8（JSON 1.200457e+09/8）"
+    },
+    {
+      "id": "B5.4 results.json 站点明细 load 之和=总单量、count 之和=N",
+      "ok": true,
+      "detail": "Σload=4845.0/4845.0 Σcount=240/240"
+    },
+    {
+      "id": "B5.5 results.json 肘部法 k=1..8 可复现",
+      "ok": true,
+      "detail": "不一致的 k=[]（共 8 行）"
+    },
+    {
+      "id": "B5.6 results.json 初始化对比 30×2 可复现（±0.5% 命中）",
+      "ok": true,
+      "detail": "不一致=[]；命中 24/30 vs 28/30 与 JSON 24/30 vs 28/30"
+    },
+    {
+      "id": "B5.6b 命中率口径为 ±0.5%（hitToleranceRelative=0.005）",
+      "ok": true,
+      "detail": "hitToleranceRelative=0.005"
+    },
+    {
+      "id": "B5.7 results.json weekend k=4 场景指标可复现",
+      "ok": true,
+      "detail": "SSE=1.849198e+09（JSON 1.849198e+09）iters=4"
+    },
+    {
+      "id": "B5.8 results.json 内部一致（肘部法 k=5 行 = k=5 主结果）",
+      "ok": true,
+      "detail": "elbow SSE=1.200457e+09 vs k5=1.200457e+09"
+    },
+    {
+      "id": "B5.9 results.json figures 清单对应文件存在且可读",
+      "ok": true,
+      "detail": "6 张图，缺失=[]"
+    }
+  ]
+}

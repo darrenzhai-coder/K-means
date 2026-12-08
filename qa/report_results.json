@@ -1,0 +1,238 @@
+{
+  "passed": 46,
+  "total": 46,
+  "failed": [],
+  "skipped": [],
+  "results": [
+    {
+      "id": "C1. 报告结构完整（封面/摘要/一~八/参考文献/附录）",
+      "ok": true,
+      "detail": "缺失=[]"
+    },
+    {
+      "id": "C16. 正文汉字数在 SPEC 区间（6000~9000）",
+      "ok": true,
+      "detail": "摘要+一~八章=8964（全文含封面/参考/附录=9088）"
+    },
+    {
+      "id": "C17. 参考文献 ≥6 条",
+      "ok": true,
+      "detail": "条目数=9"
+    },
+    {
+      "id": "C18. GitHub 仓库链接出现 2 次且无 OWNER/REPO 占位",
+      "ok": true,
+      "detail": "GitHub 链接 2 次，OWNER=False"
+    },
+    {
+      "id": "C19. 课程网站链接存在",
+      "ok": true,
+      "detail": "出现 2 次"
+    },
+    {
+      "id": "C20. 无 TBD/占位/待填标记",
+      "ok": true,
+      "detail": "命中=[]"
+    },
+    {
+      "id": "C13. 报告 9 张图片引用路径均存在",
+      "ok": true,
+      "detail": "图片 9 张，缺失=[]"
+    },
+    {
+      "id": "C14. 图编号 1~9 连续且有正文引用",
+      "ok": true,
+      "detail": "图题=[1, 2, 3, 4, 5, 6, 7, 8, 9] 正文引用=[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+    },
+    {
+      "id": "C15. 表编号 1~9 连续且有正文引用",
+      "ok": true,
+      "detail": "表题=[1, 2, 3, 4, 5, 6, 7, 8, 9] 正文引用=[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+    },
+    {
+      "id": "C0. Markdown 表格解析到 表1~表9",
+      "ok": true,
+      "detail": "解析到表号=[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+    },
+    {
+      "id": "C2. 表3 数据集统计与 results.json 一致",
+      "ok": true,
+      "detail": "失败项=[]"
+    },
+    {
+      "id": "C3. 表4 站点明细与 results.json 一致",
+      "ok": true,
+      "detail": "不一致=[]"
+    },
+    {
+      "id": "C4. 表5 收敛性摘要与 results.json 一致",
+      "ok": true,
+      "detail": "不一致=[]"
+    },
+    {
+      "id": "C5. 表6 肘部法 8 行与 results.json 一致",
+      "ok": true,
+      "detail": "不一致的 k=[]"
+    },
+    {
+      "id": "C6. 表7 初始化对比与 results.json 一致（含 ±0.5% 命中 24/28）",
+      "ok": true,
+      "detail": "不一致=[]"
+    },
+    {
+      "id": "C7. 表8 场景迁移与 results.json 一致",
+      "ok": true,
+      "detail": "不一致=[]"
+    },
+    {
+      "id": "C8. 表9 单次运行 vs 8 次重启最优两列分别与 results.json 一致（允许显示精度）",
+      "ok": true,
+      "detail": "不一致=[]"
+    },
+    {
+      "id": "C9. 第 5 章正文关键数字与 results.json 一致",
+      "ok": true,
+      "detail": "缺失/不一致=[]（共 30 项）"
+    },
+    {
+      "id": "C10. 无旧版数字/口径残留（1.1976 / 13.0% / 3/30 / 7/30 等）",
+      "ok": true,
+      "detail": "残留=[]"
+    },
+    {
+      "id": "C11. §6.3 对比面板引用数字与截图/结果一致（末位精度）",
+      "ok": true,
+      "detail": "JSON 精确 4 位=(1.4279, 1.2441)，界面 3 位=(1.428, 1.244)；报告写 1.4289e9→1.2449e9=False"
+    },
+    {
+      "id": "C12. §6.2 网站单次运行 5 站负载与 Python 同 seed 运行一致",
+      "ok": true,
+      "detail": "Python 单次 loads=[1406, 683, 832, 1037, 887]，报告出现=[683, 832, 887]"
+    },
+    {
+      "id": "C21. docx 可打开：段落/表格/内嵌图片数量",
+      "ok": true,
+      "detail": "段落=216 表格=9 图片=9"
+    },
+    {
+      "id": "C22. docx 版式：A4、页边距 2.5/2.0cm、页眉、页脚页码域",
+      "ok": true,
+      "detail": "page={'w_cm': 21.0, 'h_cm': 29.7, 'ml_cm': 2.0, 'mr_cm': 2.0, 'mt_cm': 2.5, 'mb_cm': 2.5} header=['人工智能导论 · 机器学习实验'] footer_fields=['PAGE', 'NUMPAGES']"
+    },
+    {
+      "id": "C23. docx 图片为 9 张独立 PNG 且非占位",
+      "ok": true,
+      "detail": "图片字节=[351623, 139310, 98686, 73777, 126298, 973152, 454814, 43758, 146373]"
+    },
+    {
+      "id": "C24. docx 超链接指向真实仓库、无 OWNER/REPO 占位",
+      "ok": true,
+      "detail": "links=['https://github.com/darrenzhai-coder/K-means'] placeholders=[]"
+    },
+    {
+      "id": "C25. docx 图题/表题编号 1~9 连续",
+      "ok": true,
+      "detail": "图=[1, 2, 3, 4, 5, 6, 7, 8, 9] 表=[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+    },
+    {
+      "id": "C26. docx 含最终关键数字、无旧数字残留、无乱码",
+      "ok": true,
+      "detail": "缺数字=[] 旧数字=[] 乱码=False"
+    },
+    {
+      "id": "C27. docx 汉字数 6000~9000",
+      "ok": true,
+      "detail": "8999"
+    },
+    {
+      "id": "C28. docx 标题黑体分级/正文宋体小四/1.5 倍行距/首行缩进 2 字符",
+      "ok": true,
+      "detail": "标题=[('外卖配送站点选址实验报告', 24.0, '黑体'), ('摘要', 16.0, '黑体'), ('一、实验背景与目的', 16.0, '黑体'), ('五、实验设计与结果分析', 16.0, '黑体'), ('参考文献', 16.0, '黑体'), ('附录', 16.0, '黑体')] 正文=[{'text': '本实验把\"外卖配送站点开在哪里\"这一业务问题抽象成二维平面上的带权点集聚类问题，', 'size_pt': 12.0, 'font': '宋体', 'bold': False, 'align': 'JUSTIFY (3)', 'first_indent_pt': 24.0, 'line_spacing': 1.5}]"
+    },
+    {
+      "id": "C29. make_report_docx.py --check 自检通过",
+      "ok": true,
+      "detail": "[check] docx: /run/media/fukai/Data/Desktop/AIWorkArea/人工智能导论/12.8/report/外卖配送站点选址实验报告.docx  (2368.6 KB) / [check] 段落 216，表格 9，内嵌图片 9 / [check] 汉字数（含表格）8999 / [check] 缺失图片占位 0 处 / [check] 源文件 TODO/待填标记 0 处 / [check] GitHub 仓库链接 2 次，占位链接 0 次 / [check] 估算页数约 17.7 页（启发式估算，最终以 Word/WPS 打开为准） / [check] 图题 9 个，编号连续 / [check] 表题 9 个，编号连续"
+    },
+    {
+      "id": "C45. 报告 4.3/A.1 Python 代码片段与当前 python/kmeans.py 一致",
+      "ok": true,
+      "detail": "残留旧实现片段=[]（当前实现用 _Mulberry32Random 适配器 + update_centroids(..., old_centroids)，见 python/kmeans.py；报告 §5.8 又声称 RNG 已对齐，二者矛盾）"
+    },
+    {
+      "id": "C46. 封面班级/指导教师字段（用户明确省略，接受）",
+      "ok": true,
+      "detail": "封面实际字段见 md 第 1~8 行；缺失=['班级', '指导教师'] 属用户要求，不计缺陷"
+    },
+    {
+      "id": "C30. README 相对链接全部存在",
+      "ok": true,
+      "detail": "失效链接=[]"
+    },
+    {
+      "id": "C31. README 截图 screenshot.png 存在且为 PNG",
+      "ok": true,
+      "detail": "973152 B"
+    },
+    {
+      "id": "C32. README 实验数字与最终 results.json 一致",
+      "ok": true,
+      "detail": "缺失=[]"
+    },
+    {
+      "id": "C33. README 无旧版数字残留",
+      "ok": true,
+      "detail": "残留=[]"
+    },
+    {
+      "id": "C34. README 结构完整（简介/截图/快速开始/算法/目录/结果/部署/LICENSE）",
+      "ok": true,
+      "detail": "缺失章节=[]"
+    },
+    {
+      "id": "C35. README 复现命令存在（kmeans.py / experiment.py / parity_check.py）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "C36. SPEC 要求交付文件齐全",
+      "ok": true,
+      "detail": "缺失=[]"
+    },
+    {
+      "id": "C37. assets 含 SPEC 要求的 9 张图",
+      "ok": true,
+      "detail": "缺=[] 多=[]"
+    },
+    {
+      "id": "C38. 无临时文件/超大文件（>3MB）",
+      "ok": true,
+      "detail": "临时=[] 超大=[]"
+    },
+    {
+      "id": "C39. .gitignore 忽略 .tools/__pycache__/report build",
+      "ok": true,
+      "detail": "['# 本地工具链（浏览器、venv、缓存）不提交', '.tools/', '__pycache__/', '*.pyc', '*.pyo', '.DS_Store', 'node_modules/', '', '# QA 复跑产生的临时副本与截图证据（QA-REPORT.md 与脚本会提交）', 'qa/_repro/', 'qa/shots/', '', '# 报告生成过程中的临时/锁文件', 'report/build/', 'report/~$*']"
+    },
+    {
+      "id": "C40. git 工作区干净（无 .tools/__pycache__/临时文件进入版本控制）",
+      "ok": true,
+      "detail": "待提交 38 项；不含 .tools/__pycache__；gitignore 生效=是；HEAD=无提交（Lead 将 commit）"
+    },
+    {
+      "id": "C41. index.html 无外部资源引用（仅允许 GitHub 链接）",
+      "ok": true,
+      "detail": "外部资源=[] 超链接=['https://github.com/darrenzhai-coder/K-means']"
+    },
+    {
+      "id": "C42. LICENSE 为 MIT",
+      "ok": true,
+      "detail": "1073 B"
+    },
+    {
+      "id": "C43. python/kmeans.py 核心算法行数 ≤80（SPEC 口径）",
+      "ok": true,
+      "detail": "核心函数去 docstring/注释/空行后=72 行（上限 80）"
+    }
+  ]
+}

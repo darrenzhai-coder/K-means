@@ -1,0 +1,15 @@
+# 本地工具链（浏览器、venv、缓存）不提交
+.tools/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+node_modules/
+
+# QA 复跑产生的临时副本与截图证据（QA-REPORT.md 与脚本会提交）
+qa/_repro/
+qa/shots/
+
+# 报告生成过程中的临时/锁文件
+report/build/
+report/~$*

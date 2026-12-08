@@ -1,0 +1,343 @@
+{
+  "passed": 67,
+  "total": 67,
+  "failed": [],
+  "results": [
+    {
+      "id": "A1.1 LAB 就绪",
+      "ok": true,
+      "detail": "version=1.0.0"
+    },
+    {
+      "id": "A1.2 无外部资源请求",
+      "ok": true,
+      "detail": "resource entries=[]"
+    },
+    {
+      "id": "A1.3 无外链 script/link/img/iframe",
+      "ok": true,
+      "detail": "外部标签=[]"
+    },
+    {
+      "id": "A1.4 默认自动播放完成一轮",
+      "ok": true,
+      "detail": "state={'preset': 'workday', 'seed': 20261208, 'k': 5, 'init': 'kmeans++', 'phase': 'done', 'iteration': 11, 'iters': 11}"
+    },
+    {
+      "id": "A1.5 加载与自动播放无控制台错误",
+      "ok": true,
+      "detail": "errors=[]"
+    },
+    {
+      "id": "A2.1 getState 结构",
+      "ok": true,
+      "detail": "{'preset': 'workday', 'seed': 20261208, 'k': 5, 'init': 'kmeans++', 'phase': 'idle', 'iteration': 0, 'iters': 11}"
+    },
+    {
+      "id": "A2.2 getDataset 结构/N=240/坐标边界/权重范围",
+      "ok": true,
+      "detail": "n=240 totalW=4845 w∈[6,50]"
+    },
+    {
+      "id": "A2.3 workday 总单量=4845",
+      "ok": true,
+      "detail": "totalW=4845"
+    },
+    {
+      "id": "A2.4 setSeed 可复现且改变数据",
+      "ok": true,
+      "detail": "seed12345 n=240 sameSeedRepro=True diffFromDefault=True"
+    },
+    {
+      "id": "A2.5 重新生成按钮 seed+1",
+      "ok": true,
+      "detail": "20261208 -> 20261209"
+    },
+    {
+      "id": "A2.6 setPreset('weekend')",
+      "ok": true,
+      "detail": "preset=weekend totalW 4845->4864"
+    },
+    {
+      "id": "A2.7 setPreset('random', seed)",
+      "ok": true,
+      "detail": "state={'preset': 'random', 'seed': 777, 'k': 5, 'init': 'kmeans++', 'phase': 'idle', 'iteration': 0, 'iters': 4} totalW=5045"
+    },
+    {
+      "id": "A2.8 非法 setPreset 抛错",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A2.9 setK(2..8) 全部可重算且结果结构正确",
+      "ok": true,
+      "detail": "k=2:iters=7,sse=5.206e+09; k=3:iters=8,sse=3.372e+09; k=4:iters=17,sse=1.914e+09; k=5:iters=11,sse=1.202e+09; k=6:iters=7,sse=1.121e+09; k=7:iters=7,sse=1.063e+09; k=8:iters=7,sse=9.095e+08"
+    },
+    {
+      "id": "A2.10 非法 k 抛错(1/9/2.5/'x')",
+      "ok": true,
+      "detail": "throws=[True, True, True, True]"
+    },
+    {
+      "id": "A2.11 setInit 两种方式",
+      "ok": true,
+      "detail": "random sse=9.1207e+08"
+    },
+    {
+      "id": "A2.12 非法 setInit 抛错",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A2.13 finish 同步跳到末态",
+      "ok": true,
+      "detail": "state={'preset': 'workday', 'seed': 20261208, 'k': 5, 'init': 'kmeans++', 'phase': 'done', 'iteration': 11, 'iters': 11} busy=False dt=5.00ms"
+    },
+    {
+      "id": "A2.14 finish 阶段文字显示收敛信息",
+      "ok": true,
+      "detail": "收敛完成 · 共 11 次迭代 · 计算 0.09 ms"
+    },
+    {
+      "id": "A2.15 getMetrics 字段完整",
+      "ok": true,
+      "detail": "keys=['coverage', 'iters', 'loadRatio', 'maxDist', 'meanDist', 'ms', 'sse']"
+    },
+    {
+      "id": "A2.16 reset 回到第 0 轮且不自动播放",
+      "ok": true,
+      "detail": "after reset={'preset': 'workday', 'seed': 20261208, 'k': 5, 'init': 'kmeans++', 'phase': 'idle', 'iteration': 0, 'iters': 11} wait0.9s={'preset': 'workday', 'seed': 20261208, 'k': 5, 'init': 'kmeans++', 'phase': 'idle', 'iteration': 0, 'iters': 11}"
+    },
+    {
+      "id": "A2.17 run 进入播放且按钮 disabled 正确",
+      "ok": true,
+      "detail": "busy=True state={'preset': 'workday', 'seed': 20261208, 'k': 5, 'init': 'kmeans++', 'phase': 'playing', 'iteration': 0, 'iters': 11} disabled(run,pause)=[True, False]"
+    },
+    {
+      "id": "A2.18 pause 进入暂停",
+      "ok": true,
+      "detail": "state={'preset': 'workday', 'seed': 20261208, 'k': 5, 'init': 'kmeans++', 'phase': 'paused', 'iteration': 0, 'iters': 11}"
+    },
+    {
+      "id": "A2.19 step 单步前进 1 轮",
+      "ok": true,
+      "detail": "0 -> 1"
+    },
+    {
+      "id": "A2.20 run 后立即 finish 无竞态",
+      "ok": true,
+      "detail": "{'b1': True, 'b2': False, 'st': {'preset': 'workday', 'seed': 20261208, 'k': 5, 'init': 'kmeans++', 'phase': 'done', 'iteration': 11, 'iters': 11}}"
+    },
+    {
+      "id": "A2.21 onIdle 空闲/播放结束均触发",
+      "ok": true,
+      "detail": "idle=idle-now playing=after-play wait=4.6s"
+    },
+    {
+      "id": "A2.22 API 测试期间无控制台错误",
+      "ok": true,
+      "detail": "errors=[]"
+    },
+    {
+      "id": "A2.23 getResult 与 getMetrics/数据集一致",
+      "ok": true,
+      "detail": "sse=1.2018e+09 iters=11"
+    },
+    {
+      "id": "A2.24 站点 load 之和=总单量、count 之和=N",
+      "ok": true,
+      "detail": "Σload=4845 Σcount=240"
+    },
+    {
+      "id": "A2.25 runComparison(30) 返回结构",
+      "ok": true,
+      "detail": "runs=30 k=5 random={'best': 1200000508.8059387, 'mean': 1427902602.7311532, 'worst': 2858166641.800245, 'hitRate': 0.8}"
+    },
+    {
+      "id": "A2.26 runComparison 后 DOM 更新",
+      "ok": true,
+      "detail": "svg=True stateText='30 次 × 2 组 · 计算 9.0 ms' conclusion='k-means++ 平均 SSE 降低 12.9%（1.428e9 → 1.244e9），最差解 2.858e9 → 1.849e9；接近最'"
+    },
+    {
+      "id": "A2.27 结论文字含与返回值一致的平均改善百分比",
+      "ok": true,
+      "detail": "computed meanImprovement=12.87%"
+    },
+    {
+      "id": "A2.28 runComparison 耗时",
+      "ok": true,
+      "detail": "页面内 11.0ms / 墙钟 12ms"
+    },
+    {
+      "id": "A2.29 改 k 后对比面板失效重算",
+      "ok": true,
+      "detail": "初始化策略对比 random vs k-means++ · 各 30 次 · k=5 点击下方按钮， 两种初始化各跑 30 次 ▶ 运行 30 次对比  同一数"
+    },
+    {
+      "id": "A2.30 runComparison(5) 按指定次数运行",
+      "ok": true,
+      "detail": "runs=5"
+    },
+    {
+      "id": "A5.1 getMetrics 与独立重算一致",
+      "ok": true,
+      "detail": "sse: 1.2018e+09 vs 1.2018e+09; meanDist: 438.498 vs 438.498; maxDist: 1138.83 vs 1138.83; coverage: 1 vs 1; loadRatio: 1.45098 vs 1.45098"
+    },
+    {
+      "id": "A5.2 LAB._metrics 与独立重算一致",
+      "ok": true,
+      "detail": "sse=1.2018e+09"
+    },
+    {
+      "id": "A5.3 _kmeans 不变量（SSE 严格不增/末态最近/簇数=k）",
+      "ok": true,
+      "detail": "k=2,kmeans++: mono=True,nearest=True,sse=True,nonempty=True,iters=7 | k=2,random: mono=True,nearest=True,sse=True,nonempty=True,iters=4 | k=5,kmeans++: mono=True,nearest=True,sse=True,nonempty=True,iters=11 | k=5,random: mono=True,nearest=True,sse=True,nonempty=True,iters=6 | k=8,kmeans++: mono=True,nearest=True,sse=True,nonempty=True,iters=7 | k=8,random: mono=True,nearest=True,sse=True,nonempty=True,iters=13"
+    },
+    {
+      "id": "A5.4 空簇重定位触发且不崩溃",
+      "ok": true,
+      "detail": "emptyResets=4 最终空簇下标=[3, 4] SSE=0 （k=5 > 不同坐标数 3，属 SPEC 语义边界）"
+    },
+    {
+      "id": "A5.4b 真实数据集 k=2/5/8 两种初始化最终均为 k 个非空簇",
+      "ok": true,
+      "detail": "出现空簇的组合=[]"
+    },
+    {
+      "id": "A5.5 _kmeans k=1 可用",
+      "ok": true,
+      "detail": "iters=2 sse=1.213e+10"
+    },
+    {
+      "id": "A5.6 _kmeans k=N=240 可用（每点自成一簇 SSE≈0）",
+      "ok": true,
+      "detail": "iters=2 sse=1.0360114054799893e-22"
+    },
+    {
+      "id": "A5.7 全部重复点不崩溃",
+      "ok": true,
+      "detail": "sse=0 iters=2"
+    },
+    {
+      "id": "A5.8 极远点/大坐标无 NaN/Infinity",
+      "ok": true,
+      "detail": "sse=2.6e+07"
+    },
+    {
+      "id": "A5.9 _kmeans 非法 k / 空输入抛错",
+      "ok": true,
+      "detail": "k=0:threw; k=N+1:threw; k=2.5:threw; 空数组:threw; null:threw"
+    },
+    {
+      "id": "A5.9b _kmeans 非法 init 抛错（与 Python ValueError 语义一致）",
+      "ok": true,
+      "detail": "JS 抛错=True；空 init 应回退默认 kmeans++，异常 init 应拒绝"
+    },
+    {
+      "id": "A5.10 _kmeans 同 seed 确定、不同 seed 可不同",
+      "ok": true,
+      "detail": "seed42=1845285791.1096787, seed43=1201797145.3930008"
+    },
+    {
+      "id": "A3.1 三个场景按钮切换",
+      "ok": true,
+      "detail": "weekend:state=weekend,active=True,n=240; random:state=random,active=True,n=240; workday:state=workday,active=True,n=240"
+    },
+    {
+      "id": "A3.2 滑块 k=2..8 全部可运行",
+      "ok": true,
+      "detail": "k=2:iters=7,sse=5.21e+09,cover=93.7%; k=3:iters=8,sse=3.37e+09,cover=97.2%; k=4:iters=17,sse=1.91e+09,cover=100.0%; k=5:iters=11,sse=1.20e+09,cover=100.0%; k=6:iters=7,sse=1.12e+09,cover=100.0%; k=7:iters=7,sse=1.06e+09,cover=100.0%; k=8:iters=7,sse=9.10e+08,cover=100.0%"
+    },
+    {
+      "id": "A3.3 初始化方式按钮",
+      "ok": true,
+      "detail": "random sse=9.1207e+08"
+    },
+    {
+      "id": "A3.4 运行/暂停/重置/单步按钮",
+      "ok": true,
+      "detail": "run busy=True pause=paused reset iter=0 step iter=1"
+    },
+    {
+      "id": "A3.5 速度滑块影响回放时长",
+      "ok": true,
+      "detail": "慢=5.86s 快=1.63s"
+    },
+    {
+      "id": "A3.6 归属连线开关",
+      "ok": true,
+      "detail": "checked=True"
+    },
+    {
+      "id": "A3.7 悬停站点显示浮层",
+      "ok": true,
+      "detail": "found=True text='站点 S2订单量402 单/h服务需求点20 个平均配送距离417 m负载占比8.3%站点中心(4189, 831) m'"
+    },
+    {
+      "id": "A3.8 悬停需求点显示浮层",
+      "ok": true,
+      "detail": "found=True text='需求点 #106坐标(5209, 126) m订单量25 单/h所属站点S6到站距离980 m'"
+    },
+    {
+      "id": "A3.9 交互期间无控制台错误",
+      "ok": true,
+      "detail": "errors=[]"
+    },
+    {
+      "id": "A3.10 主按钮/分段按钮为可聚焦原生 button、滑块有 aria-label",
+      "ok": true,
+      "detail": "buttons=[('btn-run', 'BUTTON', True), ('btn-pause', 'BUTTON', False), ('btn-step', 'BUTTON', True), ('btn-reset', 'BUTTON', True), ('btn-compare', 'BUTTON', True), ('btn-reseed', 'BUTTON', True)]hasFocus=False（无头环境 hasFocus 恒 False，Enter/Space 激活需人工桌面验证；站点未拦截键盘事件）"
+    },
+    {
+      "id": "A3.12 播放中切换 k 应取消在途动画、无控制台错误、isBusy 不卡死",
+      "ok": true,
+      "detail": "切换后: busy=False iteration=0 label='第 0 / 7 次迭代' errs=[]（若失败：参数变更未 cancelAnimationFrame，旧动画用新 history 越界 -> TypeError，anim.active 卡在 true）"
+    },
+    {
+      "id": "A3.11 Canvas 尺寸/DPR 自适应",
+      "ok": true,
+      "detail": "{'cssW': 900, 'cssH': 871, 'w': 900, 'h': 871, 'dpr': 1}"
+    },
+    {
+      "id": "A6.1 页面冷启动（navigation→LAB 就绪）",
+      "ok": true,
+      "detail": "48.0 ms（SPEC < 500ms）"
+    },
+    {
+      "id": "A6.2 k=8 单次 K-means 纯计算 < 20ms",
+      "ok": true,
+      "detail": "avg=0.250 ms"
+    },
+    {
+      "id": "A6.3 finish(k=8) 同步耗时 < 50ms",
+      "ok": true,
+      "detail": "5.00 ms"
+    },
+    {
+      "id": "A6.4 setK 冷路径（含重复校准）< 100ms",
+      "ok": true,
+      "detail": "7.00 ms"
+    },
+    {
+      "id": "A6.5 runComparison(30) 耗时",
+      "ok": true,
+      "detail": "7.0 ms（60 次 K-means + 绘图）"
+    },
+    {
+      "id": "A6.6 内存占用（参考）",
+      "ok": true,
+      "detail": "n/a（Firefox 未暴露 performance.memory）"
+    },
+    {
+      "id": "A6.7 性能测试期间无控制台错误",
+      "ok": true,
+      "detail": "errors=[]"
+    },
+    {
+      "id": "A4.1 5 档宽度无横向溢出/无元素越界/主区不重叠",
+      "ok": true,
+      "detail": "1600×1100: scrollWidth=1588/1600, overflow=0[], map=(26,89,934×915), side=(978,89) || 1440×900: scrollWidth=1428/1440, overflow=0[], map=(26,89,836×915), side=(880,89) || 1000×900: scrollWidth=988/1000, overflow=0[], map=(18,134,952×805), side=(18,956) || 768×900: scrollWidth=756/768, overflow=0[], map=(18,134,720×631), side=(18,782) || 390: 控件不可用=[] || 390×844: scrollWidth=378/390, overflow=0[], map=(12,166,354×402), side=(12,587)"
+    }
+  ],
+  "screenshots": 7
+}

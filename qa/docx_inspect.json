@@ -1,0 +1,301 @@
+{
+  "path": "/run/media/fukai/Data/Desktop/AIWorkArea/人工智能导论/12.8/report/外卖配送站点选址实验报告.docx",
+  "exists": true,
+  "size_bytes": 2425460,
+  "paragraphs": 216,
+  "tables": 9,
+  "table_rows": [
+    7,
+    9,
+    7,
+    6,
+    3,
+    9,
+    3,
+    3,
+    7
+  ],
+  "table_cols": [
+    4,
+    2,
+    2,
+    7,
+    5,
+    7,
+    8,
+    8,
+    3
+  ],
+  "inline_shapes": 9,
+  "sections": 1,
+  "media": [
+    {
+      "name": "word/media/image1.png",
+      "bytes": 351623
+    },
+    {
+      "name": "word/media/image2.png",
+      "bytes": 139310
+    },
+    {
+      "name": "word/media/image3.png",
+      "bytes": 98686
+    },
+    {
+      "name": "word/media/image4.png",
+      "bytes": 73777
+    },
+    {
+      "name": "word/media/image5.png",
+      "bytes": 126298
+    },
+    {
+      "name": "word/media/image6.png",
+      "bytes": 973152
+    },
+    {
+      "name": "word/media/image7.png",
+      "bytes": 454814
+    },
+    {
+      "name": "word/media/image8.png",
+      "bytes": 43758
+    },
+    {
+      "name": "word/media/image9.png",
+      "bytes": 146373
+    }
+  ],
+  "hyperlinks": [
+    "https://github.com/darrenzhai-coder/K-means"
+  ],
+  "headers": [
+    "人工智能导论 · 机器学习实验"
+  ],
+  "footers": [
+    "第 1 页 / 共 1 页"
+  ],
+  "header_fields": [],
+  "footer_fields": [
+    "PAGE",
+    "NUMPAGES"
+  ],
+  "page": {
+    "w_cm": 21.0,
+    "h_cm": 29.7,
+    "ml_cm": 2.0,
+    "mr_cm": 2.0,
+    "mt_cm": 2.5,
+    "mb_cm": 2.5
+  },
+  "heading_formats": [
+    {
+      "text": "外卖配送站点选址实验报告",
+      "size_pt": 24.0,
+      "font": "黑体",
+      "bold": true,
+      "align": "CENTER (1)",
+      "first_indent_pt": null,
+      "line_spacing": 1.5
+    },
+    {
+      "text": "摘要",
+      "size_pt": 16.0,
+      "font": "黑体",
+      "bold": true,
+      "align": "CENTER (1)",
+      "first_indent_pt": null,
+      "line_spacing": 1.5
+    },
+    {
+      "text": "一、实验背景与目的",
+      "size_pt": 16.0,
+      "font": "黑体",
+      "bold": true,
+      "align": "CENTER (1)",
+      "first_indent_pt": null,
+      "line_spacing": 1.5
+    },
+    {
+      "text": "五、实验设计与结果分析",
+      "size_pt": 16.0,
+      "font": "黑体",
+      "bold": true,
+      "align": "CENTER (1)",
+      "first_indent_pt": null,
+      "line_spacing": 1.5
+    },
+    {
+      "text": "参考文献",
+      "size_pt": 16.0,
+      "font": "黑体",
+      "bold": true,
+      "align": "CENTER (1)",
+      "first_indent_pt": null,
+      "line_spacing": 1.5
+    },
+    {
+      "text": "附录",
+      "size_pt": 16.0,
+      "font": "黑体",
+      "bold": true,
+      "align": "CENTER (1)",
+      "first_indent_pt": null,
+      "line_spacing": 1.5
+    }
+  ],
+  "body_formats": [
+    {
+      "text": "本实验把\"外卖配送站点开在哪里\"这一业务问题抽象成二维平面上的带权点集聚类问题，",
+      "size_pt": 12.0,
+      "font": "宋体",
+      "bold": false,
+      "align": "JUSTIFY (3)",
+      "first_indent_pt": 24.0,
+      "line_spacing": 1.5
+    },
+    {
+      "text": "第 5 章\"机器学习\"把学习任务分成监督与无监督两大支。课程机器学习实验室用八个",
+      "size_pt": 12.0,
+      "font": "宋体",
+      "bold": false,
+      "align": "JUSTIFY (3)",
+      "first_indent_pt": 24.0,
+      "line_spacing": 1.5
+    },
+    {
+      "text": "本实验只使用非神经网络方法，选 K-means 作为唯一核心算法，不引入任何第三",
+      "size_pt": 12.0,
+      "font": "宋体",
+      "bold": false,
+      "align": "JUSTIFY (3)",
+      "first_indent_pt": 24.0,
+      "line_spacing": 1.5
+    }
+  ],
+  "cjk_chars": 8999,
+  "key_numbers": {
+    "1.2005": true,
+    "1.2018": true,
+    "1.047": true,
+    "0.864": true,
+    "24/30": true,
+    "28/30": true,
+    "12.9%": true,
+    "35.3%": true,
+    "68.2%": true,
+    "438.4": true,
+    "1155.8": true,
+    "4845": true,
+    "+0.5%": false,
+    "±0.5%": true,
+    "1.428": true,
+    "1.244": true,
+    "2.858": true,
+    "1.849": true
+  },
+  "stale_hits": [],
+  "placeholders": [],
+  "fig_captions": [
+    "图 1 workday 场景的需求点分布（左）与 k=5 聚类结果（右）",
+    "图 2 k=5 时随机初始化与 k-means++ 的收敛曲线（各 5 次）",
+    "图 3 肘部法：k=1~8 的 SSE 与平均配送距离（k=5 为建议值）",
+    "图 4 k=5 时两种初始化各 30 次运行的最终 SSE",
+    "图 5 站点数 k 与 1.5 km 覆盖率（左）、负载比（右）的关系",
+    "图 6 演示网站整页概览（workday，k=5，k-means++，末态）",
+    "图 7 聚类结果、指标卡与各站点负载（k=5，末态，已开启归属连线）",
+    "图 8 网站内初始化策略对比面板：random vs k-means++ 各 30 次",
+    "图 9 知识表达概念图：从机器学习到配送站点选址"
+  ],
+  "tab_captions": [
+    "表 1 实验评价指标定义",
+    "表 2 实验环境与运行配置",
+    "表 3 workday 数据集统计",
+    "表 4 k=5 站点明细（workday，k-means++，8 次重启最优）",
+    "表 5 收敛性摘要（k=5，各 5 次运行）",
+    "表 6 肘部法实验数据（k=1~8，8 次重启最优）",
+    "表 7 初始化策略对比（k=5，各 30 次）",
+    "表 8 场景迁移对比（各自建议 k）",
+    "表 9 网站单次运行与 Python 8 次重启最优的口径对照"
+  ],
+  "fig_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "tab_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "has_garbled_boxes": false,
+  "heading_texts": [],
+  "image_extents": [
+    {
+      "w_emu": 5112000,
+      "h_emu": 1988000,
+      "w_cm": 14.2,
+      "h_cm": 5.52
+    },
+    {
+      "w_emu": 5112000,
+      "h_emu": 3145846,
+      "w_cm": 14.2,
+      "h_cm": 8.74
+    },
+    {
+      "w_emu": 5112000,
+      "h_emu": 3211385,
+      "w_cm": 14.2,
+      "h_cm": 8.92
+    },
+    {
+      "w_emu": 5112000,
+      "h_emu": 3295895,
+      "w_cm": 14.2,
+      "h_cm": 9.16
+    },
+    {
+      "w_emu": 5112000,
+      "h_emu": 2087400,
+      "w_cm": 14.2,
+      "h_cm": 5.8
+    },
+    {
+      "w_emu": 3328558,
+      "h_emu": 4320000,
+      "w_cm": 9.25,
+      "h_cm": 12.0
+    },
+    {
+      "w_emu": 5112000,
+      "h_emu": 3066541,
+      "w_cm": 14.2,
+      "h_cm": 8.52
+    },
+    {
+      "w_emu": 3145536,
+      "h_emu": 2505456,
+      "w_cm": 8.74,
+      "h_cm": 6.96
+    },
+    {
+      "w_emu": 5112000,
+      "h_emu": 4241578,
+      "w_cm": 14.2,
+      "h_cm": 11.78
+    }
+  ]
+}
